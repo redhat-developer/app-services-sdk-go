@@ -38,12 +38,12 @@ jobs:
       - name: Install Go
         uses: actions/setup-go@v7.1.0
         with:
-          go-version: 1.27.4
+          go-version: 1.27.5
       - name: Check Go modules match source code
         run: ./scripts/go-mod-check.sh
       - name: golangci-lint
         if: steps.filter.outputs.go == 'true'
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
-          version: v2.15.0
+          version: v2.16.0
           args: --timeout 2m0s
